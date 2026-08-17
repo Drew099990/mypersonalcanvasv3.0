@@ -89,7 +89,7 @@ class _LoginState extends State<Mlogin> {
                   ),
                   child: InkWell(
                     onTap: () {
-                      if (_LoginPass.text == "s2l3l4l5l6eepy@panda") {
+                      if (_LoginPass.text == "sleepy@panda") {
                         Navigator.of(
                           context,
                         ).push(MaterialPageRoute(builder: (_) => Dashboard()));
