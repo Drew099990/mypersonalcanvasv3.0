@@ -1,35 +1,102 @@
-import "package:flutter/material.dart";
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-class Dcontact extends StatelessWidget {
+class Dcontact extends StatefulWidget {
   const Dcontact({super.key});
 
   @override
+  State<Dcontact> createState() => _DcontactState();
+}
+
+class _DcontactState extends State<Dcontact> {
+  bool submitted = false;
+
+  final emailController = TextEditingController();
+  final messageController = TextEditingController();
+
+  // Individual hover states
+  bool isEmailHovered = false;
+  bool isGithubHovered = false;
+  bool isLinkedInHovered = false;
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    messageController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _launchEmail() async {
+    final uri = Uri(
+      scheme: 'mailto',
+      path: 'sleepypanda.support@gmail.com',
+      queryParameters: {
+        'subject': 'Contact from SleepyPanda Website',
+        'body': messageController.text.isNotEmpty
+            ? messageController.text
+            : 'Hello SleepyPanda team,',
+      },
+    );
+
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open email client')),
+        );
+      }
+    }
+  }
+
+  void _handleSubmit() {
+    if (emailController.text.trim().isEmpty ||
+        messageController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please fill both fields')));
+      return;
+    }
+
+    setState(() => submitted = true);
+
+    // TODO: Replace with real API / Formspree / EmailJS / Firebase etc.
+    debugPrint('Email: ${emailController.text}');
+    debugPrint('Message: ${messageController.text}');
+
+    // Optional: open mail client with the message already filled
+    // _launchEmail();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
     return Column(
       children: [
-        Text(
-          "Get in Touch",
+        const Text(
+          'Get in Touch',
           style: TextStyle(
             fontSize: 50,
             fontWeight: FontWeight.bold,
-            color: const Color.fromARGB(199, 4, 29, 19),
+            color: Color.fromARGB(199, 4, 29, 19),
           ),
         ),
-        SizedBox(height: 40),
+        const SizedBox(height: 40),
         Expanded(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
-
             children: [
+              // LEFT SIDE - Form
               Column(
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(20.0),
                     child: Container(
-                      height: MediaQuery.of(context).size.height * 0.44,
-                      width: MediaQuery.of(context).size.width * 0.44,
-
+                      height: screenHeight * 0.44,
+                      width: screenWidth * 0.44,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(15),
                         border: Border.all(
@@ -37,36 +104,49 @@ class Dcontact extends StatelessWidget {
                           color: const Color.fromARGB(174, 41, 16, 7),
                         ),
                       ),
+                      padding: const EdgeInsets.all(20),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            "Leave a message",
-                            style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: const Color.fromARGB(190, 63, 39, 8),
+                          const Center(
+                            child: Text(
+                              'Leave a message',
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                color: Color.fromARGB(190, 63, 39, 8),
+                              ),
                             ),
                           ),
-                          SizedBox(height: 30),
-                          Text(
-                            "Email:",
+                          const SizedBox(height: 30),
+                          const Text(
+                            'Email:',
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           TextField(
-                            enabled: true,
-                            decoration: InputDecoration(
+                            controller: emailController,
+                            keyboardType: TextInputType.emailAddress,
+                            decoration: const InputDecoration(
                               border: OutlineInputBorder(),
+                              hintText: 'your.email@example.com',
                             ),
                           ),
-                          SizedBox(height: 20),
-                          Text(
-                            "message:",
+                          const SizedBox(height: 20),
+                          const Text(
+                            'Message:',
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          TextField(
-                            enabled: true,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
+                          Expanded(
+                            child: TextField(
+                              controller: messageController,
+                              maxLines: null,
+                              expands: true,
+                              textAlignVertical: TextAlignVertical.top,
+                              decoration: const InputDecoration(
+                                border: OutlineInputBorder(),
+                                hintText: 'Write your message here...',
+                                alignLabelWithHint: true,
+                              ),
                             ),
                           ),
                         ],
@@ -74,37 +154,51 @@ class Dcontact extends StatelessWidget {
                     ),
                   ),
 
+                  // Submit Button
                   Padding(
                     padding: const EdgeInsets.all(20.0),
-                    child: Container(
-                      height: MediaQuery.of(context).size.height * 0.08,
-                      width: MediaQuery.of(context).size.width * 0.44,
-
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-
-                        border: Border.all(
-                          width: 3,
-                          color: const Color.fromARGB(174, 41, 16, 7),
+                    child: InkWell(
+                      onTap: submitted ? null : _handleSubmit,
+                      borderRadius: BorderRadius.circular(15),
+                      child: Container(
+                        height: screenHeight * 0.08,
+                        width: screenWidth * 0.44,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          color: submitted
+                              ? const Color.fromARGB(172, 126, 53, 26)
+                              : const Color.fromARGB(255, 208, 228, 221),
+                          border: Border.all(
+                            width: 3,
+                            color: const Color.fromARGB(174, 41, 16, 7),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        "Submit",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 25,
+                        alignment: Alignment.center,
+                        child: Text(
+                          submitted
+                              ? 'Submitted • Thanks for reaching out!'
+                              : 'Submit',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: submitted
+                                ? const Color.fromARGB(255, 243, 248, 246)
+                                : const Color.fromARGB(174, 41, 16, 7),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 22,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ],
               ),
+
+              // RIGHT SIDE - Socials
               Padding(
                 padding: const EdgeInsets.all(20.0),
                 child: Container(
-                  width: MediaQuery.of(context).size.width * 0.44,
-                  height: MediaQuery.of(context).size.height * 0.54,
+                  width: screenWidth * 0.44,
+                  height: screenHeight * 0.54,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(15),
                     color: const Color.fromARGB(115, 24, 71, 40),
@@ -113,13 +207,123 @@ class Dcontact extends StatelessWidget {
                       color: const Color.fromARGB(174, 41, 16, 7),
                     ),
                   ),
-                  child: Text("2"),
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'Our Socials',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 30),
+
+                      // Email
+                      MouseRegion(
+                        onEnter: (_) => setState(() => isEmailHovered = true),
+                        onExit: (_) => setState(() => isEmailHovered = false),
+                        child: Socials(
+                          icon: Icons.email_outlined,
+                          text: 'sleepypanda.support@gmail.com',
+                          isHovered: isEmailHovered,
+                          onTap: _launchEmail,
+                        ),
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // GitHub (example)
+                      MouseRegion(
+                        onEnter: (_) => setState(() => isGithubHovered = true),
+                        onExit: (_) => setState(() => isGithubHovered = false),
+                        child: Socials(
+                          icon: Icons.code,
+                          text: 'github.com/sleepypanda',
+                          isHovered: isGithubHovered,
+                          onTap: () => launchUrl(
+                            Uri.parse('https://github.com/sleepypanda'),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // LinkedIn (example)
+                      MouseRegion(
+                        onEnter: (_) =>
+                            setState(() => isLinkedInHovered = true),
+                        onExit: (_) =>
+                            setState(() => isLinkedInHovered = false),
+                        child: Socials(
+                          icon: Icons.business,
+                          text: 'linkedin.com/andrewmuyunda',
+                          isHovered: isLinkedInHovered,
+                          onTap: () => launchUrl(
+                            Uri.parse(
+                              'https://www.linkedin.com/in/andrew-muyunda-725a98312',
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class Socials extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final bool isHovered;
+  final VoidCallback? onTap;
+
+  const Socials({
+    super.key,
+    required this.icon,
+    required this.text,
+    required this.isHovered,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
+        decoration: BoxDecoration(
+          color: isHovered
+              ? Colors.white.withValues(alpha: 0.12)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: isHovered ? 26 : 22),
+            const SizedBox(width: 12),
+            AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 200),
+              style: TextStyle(
+                fontSize: isHovered ? 18 : 15,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+              child: Text(text),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

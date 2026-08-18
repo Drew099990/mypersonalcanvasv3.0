@@ -4,6 +4,9 @@ import "package:mypersonalcanvas/desktop/waitlist.dart";
 import "package:mypersonalcanvas/desktop/apps.dart";
 import "package:mypersonalcanvas/desktop/films.dart";
 import "package:mypersonalcanvas/desktop/games.dart";
+import "package:mypersonalcanvas/desktop/support.dart";
+
+import "package:mypersonalcanvas/desktop/Login.dart";
 import "package:mypersonalcanvas/mobile/home.dart";
 
 // import mobile if needed
@@ -96,6 +99,12 @@ class _DesktopLayoutState extends State<DesktopLayout> {
               onTap: () => setState(() => chosen = 5),
               child: TopNav("Contact Us", isSelected: chosen == 5),
             ),
+            (chosen == 5 || chosen == 6)
+                ? InkWell(
+                    onTap: () => setState(() => chosen = 6),
+                    child: TopNav("Support us", isSelected: chosen == 6),
+                  )
+                : SizedBox(),
           ],
         ),
 
@@ -120,7 +129,9 @@ class _DesktopLayoutState extends State<DesktopLayout> {
       case 4:
         return const Dgame();
       case 5:
-        return const Dcontact();
+        return Dcontact();
+      case 6:
+        return const Sapps();
       default:
         return DesktopHome(constraints: widget.constraints);
     }
@@ -181,16 +192,22 @@ class DesktopHome extends StatelessWidget {
           ),
           child: Opacity(
             opacity: 0.7,
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border.all(
-                  width: 2,
-                  color: const Color.fromARGB(87, 34, 67, 117),
-                ),
-                borderRadius: BorderRadius.circular(15),
-                image: const DecorationImage(
-                  image: AssetImage("lib/assets/logo.jpg"),
-                  fit: BoxFit.cover,
+            child: InkWell(
+              onTap: () {
+                Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => Dlogin()));
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    width: 2,
+                    color: const Color.fromARGB(87, 34, 67, 117),
+                  ),
+                  borderRadius: BorderRadius.circular(15),
+                  image: const DecorationImage(
+                    image: AssetImage("lib/assets/logo.jpg"),
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),

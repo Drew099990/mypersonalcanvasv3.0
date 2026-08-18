@@ -9,7 +9,7 @@ import "package:mypersonalcanvas/mobile/Waitlist.dart";
 class MobileLayout extends StatefulWidget {
   final BoxConstraints constraints;
 
-  const MobileLayout({required this.constraints});
+  const MobileLayout({super.key, required this.constraints});
 
   @override
   State<MobileLayout> createState() => _MobileLayoutState();
