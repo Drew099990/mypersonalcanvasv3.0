@@ -1,9 +1,11 @@
 import "package:flutter/material.dart";
 import "package:mypersonalcanvas/mobile/games.dart";
-import "package:mypersonalcanvas/mobile/films.dart";
+import "package:mypersonalcanvas/mobile/courses.dart";
 import "package:mypersonalcanvas/mobile/login.dart";
 import "package:mypersonalcanvas/mobile/apps.dart";
 import "package:mypersonalcanvas/mobile/Waitlist.dart";
+
+import "contact.dart";
 
 /// ---------- MOBILE LAYOUT ----------
 class MobileLayout extends StatefulWidget {
@@ -34,6 +36,14 @@ class _MobileLayoutState extends State<MobileLayout> {
                 },
                 child: TopNav("Apps"),
               ),
+
+              InkWell(
+                onTap: () {
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => Courses()));
+                },
+                child: TopNav("Courses"),
+              ),
               InkWell(
                 onTap: () {
                   Navigator.of(context)
@@ -41,22 +51,22 @@ class _MobileLayoutState extends State<MobileLayout> {
                 },
                 child: TopNav("Games"),
               ),
-              InkWell(
-                onTap: () {
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => Film()));
-                },
-                child: TopNav("Films"),
-              ),
               TopNav(""),
               TopNav(""),
               TopNav(""),
               InkWell(
                 onTap: () {
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => Waitlist()));
+                  if (whoami == "I am Andrew Muyunda") {
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => Contact()));
+                  } else {
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => Waitlist()));
+                  }
                 },
-                child: TopNav("Join Waiting Lists"),
+                child: (whoami == "I am Andrew Muyunda")
+                    ? TopNav("Contact me")
+                    : TopNav("Join Waiting Lists"),
               ),
               TopNav(""),
               InkWell(
@@ -66,6 +76,7 @@ class _MobileLayoutState extends State<MobileLayout> {
                 },
                 child: TopNav(""),
               ),
+              (whoami == "I am Andrew Muyunda") ? TopNav("") : SizedBox(),
             ],
           ),
           Divider(
@@ -134,8 +145,10 @@ class _MobileLayoutState extends State<MobileLayout> {
                       color: const Color.fromARGB(87, 34, 67, 117),
                     ),
                     borderRadius: BorderRadius.circular(15),
-                    image: const DecorationImage(
-                      image: AssetImage("lib/assets/logo.jpg"),
+                    image: DecorationImage(
+                      image: (whoami == "I am Andrew Muyunda")
+                          ? AssetImage("lib/assets/self.jpg")
+                          : AssetImage("lib/assets/logo.jpg"),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -146,13 +159,13 @@ class _MobileLayoutState extends State<MobileLayout> {
           const SizedBox(height: 20),
           InkWell(
             onTap: () {
-              if (whoami == "I Am Andrew Muyunda") {
+              if (whoami == "I am Andrew Muyunda") {
                 setState(() {
                   whoami = "Powered By 1 AM";
                 });
               } else {
                 setState(() {
-                  whoami = "I Am Andrew Muyunda";
+                  whoami = "I am Andrew Muyunda";
                 });
               }
             },
@@ -178,7 +191,7 @@ class _MobileLayoutState extends State<MobileLayout> {
   }
 }
 
-/// ---------- SHARED WIDGETS ----------
+//--------------------
 Widget TopNav(String title) {
   return Container(
     margin: const EdgeInsets.all(6),

@@ -14,7 +14,7 @@ class _WaitlistState extends State<Game> {
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(176, 11, 99, 58),
         title: Text(
-          "Waitlists",
+          "plug and play",
           style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
         ),
         titleSpacing: 4,
@@ -35,7 +35,7 @@ class _WaitlistState extends State<Game> {
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
-                  "Sign up to be a Beta-Tester for any of the Apps Below",
+                  "our thrilling web and downloadable games Below ^0^",
                   style: TextStyle(
                     fontStyle: FontStyle.italic,
                     color: Colors.black45,

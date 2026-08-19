@@ -1,20 +1,20 @@
 import "package:flutter/material.dart";
 
-class Film extends StatefulWidget {
-  const Film({super.key});
+class Courses extends StatefulWidget {
+  const Courses({super.key});
 
   @override
-  State<Film> createState() => _WaitlistState();
+  State<Courses> createState() => _WaitlistState();
 }
 
-class _WaitlistState extends State<Film> {
+class _WaitlistState extends State<Courses> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(176, 11, 99, 58),
         title: Text(
-          "Waitlists",
+          "Courses",
           style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
         ),
         titleSpacing: 4,
@@ -35,7 +35,7 @@ class _WaitlistState extends State<Film> {
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
-                  "Sign up to be a Beta-Tester for any of the Apps Below",
+                  "Learn from our vast categories Below ^_~",
                   style: TextStyle(
                     fontStyle: FontStyle.italic,
                     color: Colors.black45,

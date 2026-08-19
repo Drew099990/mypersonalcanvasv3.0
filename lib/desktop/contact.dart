@@ -65,7 +65,7 @@ class _DcontactState extends State<Dcontact> {
     debugPrint('Message: ${messageController.text}');
 
     // Optional: open mail client with the message already filled
-    // _launchEmail();
+    _launchEmail();
   }
 
   @override
