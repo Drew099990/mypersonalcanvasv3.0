@@ -2,10 +2,9 @@ import "package:flutter/material.dart";
 import "package:mypersonalcanvas/desktop/contact.dart";
 import "package:mypersonalcanvas/desktop/waitlist.dart";
 import "package:mypersonalcanvas/desktop/apps.dart";
-import "package:mypersonalcanvas/desktop/films.dart";
+import "package:mypersonalcanvas/desktop/Course.dart";
 import "package:mypersonalcanvas/desktop/games.dart";
 import "package:mypersonalcanvas/desktop/support.dart";
-
 import "package:mypersonalcanvas/desktop/Login.dart";
 import "package:mypersonalcanvas/mobile/home.dart";
 
@@ -61,9 +60,10 @@ class DesktopLayout extends StatefulWidget {
   State<DesktopLayout> createState() => _DesktopLayoutState();
 }
 
+int chosen = 0;
+
 class _DesktopLayoutState extends State<DesktopLayout> {
-  // 0 = Home, 1 = Waitlist, 2 = Apps, 3 = Games, 4 = Films, 5 = Contact
-  int chosen = 0;
+  // 0 = Home, 1 = Waitlist, 2 = Apps, 3 = Games, 4 = Courses, 5 = Contact
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +88,7 @@ class _DesktopLayoutState extends State<DesktopLayout> {
             ),
             InkWell(
               onTap: () => setState(() => chosen = 4),
-              child: TopNav("Films", isSelected: chosen == 4),
+              child: TopNav("Courses", isSelected: chosen == 4),
             ),
             InkWell(
               onTap: () => setState(() => chosen = 3),
@@ -124,10 +124,10 @@ class _DesktopLayoutState extends State<DesktopLayout> {
       case 2:
         return const Dapps();
       case 3:
-        return const Dfilm();
+        return const Dgame();
 
       case 4:
-        return const Dgame();
+        return const Dcourses();
       case 5:
         return Dcontact();
       case 6:
@@ -218,16 +218,59 @@ class DesktopHome extends StatelessWidget {
   }
 }
 
-/// ----------  NAV BUTTON ----------
+/// ----------  NAV BUTTON ----------/// ----------  NAV BUTTON ----------
 Widget TopNav(String title, {bool isSelected = false}) {
-  return Container(
+  late Color bgColor;
+  late Color borderColor;
+
+  if (chosen == 1 || chosen == 0) {
+    // Green theme
+    if (isSelected) {
+      bgColor = const Color.fromARGB(255, 30, 90, 55);
+    } else {
+      bgColor = const Color.fromARGB(221, 52, 133, 79);
+    }
+    borderColor = const Color.fromARGB(140, 7, 48, 23);
+  } else if (chosen == 2) {
+    // Blue theme
+    if (isSelected) {
+      bgColor = const Color.fromARGB(255, 30, 51, 90);
+    } else {
+      bgColor = const Color.fromARGB(221, 52, 101, 133);
+    }
+    borderColor = const Color.fromARGB(140, 15, 40, 70);
+  } else if (chosen == 3) {
+    // Brown theme
+    if (isSelected) {
+      bgColor = const Color.fromARGB(255, 30, 51, 90);
+    } else {
+      bgColor = const Color.fromARGB(221, 52, 101, 133);
+    }
+    borderColor = const Color.fromARGB(140, 15, 40, 70);
+  } else if (chosen == 4) {
+    if (isSelected) {
+      bgColor = const Color.fromARGB(255, 25, 28, 35);
+    } else {
+      bgColor = const Color.fromARGB(220, 42, 48, 59);
+    }
+    borderColor = const Color.fromARGB(140, 15, 18, 25);
+  } else {
+    // Fallback (Green)
+    if (isSelected) {
+      bgColor = const Color.fromARGB(255, 30, 90, 55);
+    } else {
+      bgColor = const Color.fromARGB(221, 52, 133, 79);
+    }
+    borderColor = const Color.fromARGB(140, 7, 48, 23);
+  }
+
+  return AnimatedContainer(
+    duration: const Duration(milliseconds: 300),
     margin: const EdgeInsets.all(6),
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
     decoration: BoxDecoration(
-      color: isSelected
-          ? const Color.fromARGB(255, 30, 90, 55) // darker when selected
-          : const Color.fromARGB(221, 52, 133, 79),
-      border: Border.all(color: const Color.fromARGB(117, 7, 48, 23), width: 3),
+      color: bgColor,
+      border: Border.all(color: borderColor, width: 3),
       borderRadius: BorderRadius.circular(10),
     ),
     child: Text(

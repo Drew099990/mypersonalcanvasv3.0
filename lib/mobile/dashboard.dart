@@ -10,13 +10,13 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> {
   String? _selectedvalue;
   String? page = "unselected";
-
+  String? value = "free";
   @override
   Widget build(BuildContext context) {
     Size screen = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(176, 11, 99, 58),
+        backgroundColor: const Color.fromARGB(162, 4, 54, 42),
         title: Text(
           "Dashboard",
           style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
@@ -50,7 +50,10 @@ class _DashboardState extends State<Dashboard> {
                     width: screen.width * 0.4,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
-                      border: Border.all(width: 3, color: Colors.black45),
+                      border: Border.all(
+                        width: 3,
+                        color: const Color.fromARGB(162, 4, 54, 42),
+                      ),
                     ),
                     child: Column(
                       children: [
@@ -73,7 +76,10 @@ class _DashboardState extends State<Dashboard> {
                     width: screen.width * 0.4,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
-                      border: Border.all(width: 3, color: Colors.black45),
+                      border: Border.all(
+                        width: 3,
+                        color: const Color.fromARGB(162, 4, 54, 42),
+                      ),
                     ),
                     child: Column(
                       children: [
@@ -108,7 +114,7 @@ class _DashboardState extends State<Dashboard> {
 
           //bottom half
           Container(
-            color: const Color.fromARGB(176, 11, 99, 58),
+            color: const Color.fromARGB(162, 4, 54, 42),
             child: Column(
               children: [
                 Divider(
@@ -157,18 +163,18 @@ class _DashboardState extends State<Dashboard> {
                         ),
                         child: Icon(Icons.add_a_photo_outlined),
                       ),
-                      Text("Title"),
                       SizedBox(
-                        height: 40,
+                        height: 60,
                         width: screen.width * 0.7,
                         child: TextField(
                           enabled: true,
                           decoration: InputDecoration(
+                            counterText: "Title",
                             border: OutlineInputBorder(),
                           ),
                         ),
                       ),
-                      Text("description"),
+                      SizedBox(height: 10),
                       SizedBox(
                         height: 70,
                         width: screen.width * 0.6,
@@ -176,6 +182,7 @@ class _DashboardState extends State<Dashboard> {
                           maxLines: 3,
                           enabled: true,
                           decoration: InputDecoration(
+                            counterText: "Description",
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -184,10 +191,29 @@ class _DashboardState extends State<Dashboard> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("Select page:   "),
+                          DropdownButton(
+                            value: value,
+                            hint: Text("Text"),
+                            items: [
+                              DropdownMenuItem(
+                                value: "free",
+                                child: Text("Free"),
+                              ),
+                              DropdownMenuItem(
+                                value: "Paid",
+                                child: Text("Paid"),
+                              ),
+                            ],
+                            onChanged: (value) {
+                              setState(() {
+                                _selectedvalue = value!;
+                                page = value;
+                              });
+                            },
+                          ),
                           DropdownButton(
                             value: _selectedvalue,
-                            hint: Text("Text"),
+                            hint: Text("choose page"),
                             items: [
                               DropdownMenuItem(
                                 value: "Apps",

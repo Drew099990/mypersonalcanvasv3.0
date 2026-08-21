@@ -165,9 +165,16 @@ class _DcontactState extends State<Dcontact> {
                         width: screenWidth * 0.44,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15),
-                          color: submitted
-                              ? const Color.fromARGB(172, 126, 53, 26)
-                              : const Color.fromARGB(255, 208, 228, 221),
+                          gradient: LinearGradient(
+                            begin: AlignmentGeometry.topStart,
+                            end: AlignmentGeometry.bottomStart,
+                            colors: [
+                              const Color.fromARGB(225, 242, 245, 243),
+                              const Color.fromARGB(225, 242, 245, 243),
+
+                              const Color.fromARGB(115, 59, 107, 65),
+                            ],
+                          ),
                           border: Border.all(
                             width: 3,
                             color: const Color.fromARGB(174, 41, 16, 7),
@@ -181,10 +188,10 @@ class _DcontactState extends State<Dcontact> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: submitted
-                                ? const Color.fromARGB(255, 243, 248, 246)
+                                ? const Color.fromARGB(255, 90, 122, 148)
                                 : const Color.fromARGB(174, 41, 16, 7),
                             fontWeight: FontWeight.bold,
-                            fontSize: 22,
+                            fontSize: 20,
                           ),
                         ),
                       ),
@@ -200,8 +207,15 @@ class _DcontactState extends State<Dcontact> {
                   width: screenWidth * 0.44,
                   height: screenHeight * 0.54,
                   decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: AlignmentGeometry.topStart,
+                      end: AlignmentGeometry.bottomStart,
+                      colors: [
+                        const Color.fromARGB(228, 229, 230, 229),
+                        const Color.fromARGB(115, 54, 114, 78),
+                      ],
+                    ),
                     borderRadius: BorderRadius.circular(15),
-                    color: const Color.fromARGB(115, 24, 71, 40),
                     border: Border.all(
                       width: 3,
                       color: const Color.fromARGB(174, 41, 16, 7),
