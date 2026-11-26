@@ -101,7 +101,70 @@ class _DesktopLayoutState extends State<DesktopLayout> {
             ),
             (chosen == 5 || chosen == 6)
                 ? InkWell(
-                    onTap: () => setState(() => chosen = 6),
+                    onTap: () => {
+                      showDialog(
+                        context: context,
+                        builder: (_) => AlertDialog(
+                          backgroundColor: const Color.fromARGB(
+                            230,
+                            199,
+                            233,
+                            214,
+                          ),
+                          content: Container(
+                            margin: EdgeInsets.all(30),
+                            padding: EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                width: 3,
+                                color: const Color.fromARGB(214, 25, 66, 35),
+                              ),
+                              borderRadius: BorderRadius.circular(15),
+                              gradient: LinearGradient(
+                                colors: [
+                                  const Color.fromARGB(255, 234, 240, 237),
+                                  Color.fromARGB(146, 159, 209, 187),
+                                ],
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "Support Sleepy Panda",
+
+                                  style: TextStyle(
+                                    fontSize: 30,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                SizedBox(height: 30),
+                                Text(
+                                  "Helle there ,thanks for wanting to supoort  ",
+                                  style: TextStyle(fontStyle: FontStyle.italic),
+                                ),
+                                Text(
+                                  "sleepy panda and aiding us in continue making more of what you love",
+                                  style: TextStyle(fontStyle: FontStyle.italic),
+                                ),
+                                Text(
+                                  "any help given goes a long way",
+                                  style: TextStyle(fontStyle: FontStyle.italic),
+                                ),
+                                SizedBox(height: 40),
+                                TopNav("Share with others"),
+                                SizedBox(height: 10),
+                                TopNav("Follow our Socials"),
+                                SizedBox(height: 10),
+                                TopNav("Share with other"),
+                                SizedBox(height: 10),
+                                TopNav("Donate"),
+                                SizedBox(height: 2),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    },
                     child: TopNav("Support us", isSelected: chosen == 6),
                   )
                 : SizedBox(),
@@ -230,7 +293,7 @@ Widget TopNav(String title, {bool isSelected = false}) {
     } else {
       bgColor = const Color.fromARGB(221, 52, 133, 79);
     }
-    borderColor = const Color.fromARGB(140, 7, 48, 23);
+    borderColor = const Color.fromARGB(78, 7, 48, 23);
   } else if (chosen == 2) {
     // Blue theme
     if (isSelected) {
@@ -261,7 +324,7 @@ Widget TopNav(String title, {bool isSelected = false}) {
     } else {
       bgColor = const Color.fromARGB(221, 52, 133, 79);
     }
-    borderColor = const Color.fromARGB(140, 7, 48, 23);
+    borderColor = const Color.fromARGB(78, 7, 48, 23);
   }
 
   return AnimatedContainer(

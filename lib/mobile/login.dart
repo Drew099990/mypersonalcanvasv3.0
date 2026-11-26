@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:mypersonalcanvas/mobile/dashboard.dart";
+import "package:firebase_auth/firebase_auth.dart";
 
 class Mlogin extends StatefulWidget {
   const Mlogin({super.key});
@@ -10,6 +11,32 @@ class Mlogin extends StatefulWidget {
 
 class _LoginState extends State<Mlogin> {
   final TextEditingController _LoginPass = TextEditingController();
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
+  Future<void> _login() async {
+    try {
+      UserCredential userCredential = await _auth.signInWithEmailAndPassword(
+        email: "home.sleepypanda@outlook.com",
+        password: _LoginPass.text.trim(),
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Center(child: Text("Login successful!")),
+          backgroundColor: const Color.fromARGB(45, 23, 85, 61),
+        ),
+      );
+
+      if (mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const Dashboard()),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("wrong passkey, try again.")));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -89,11 +116,7 @@ class _LoginState extends State<Mlogin> {
                   ),
                   child: InkWell(
                     onTap: () {
-                      if (_LoginPass.text == "sleepy@panda") {
-                        Navigator.of(
-                          context,
-                        ).push(MaterialPageRoute(builder: (_) => Dashboard()));
-                      }
+                      _login();
                     },
                     child: Text(
                       "Access",

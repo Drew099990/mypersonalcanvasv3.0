@@ -16,9 +16,9 @@ class Dwaitlist extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(), // important inside SingleChildScrollView
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
+              crossAxisCount: 4,
               crossAxisSpacing: 12,
-              childAspectRatio: 0.85,
+              childAspectRatio: 0.65,
               mainAxisSpacing: 12,
             ),
             itemCount: 10,
@@ -33,8 +33,8 @@ class Dwaitlist extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: AlignmentGeometry.topCenter,
                         colors: [
-                          const Color.fromARGB(255, 72, 128, 106),
-                          Color.fromARGB(146, 69, 128, 105),
+                          const Color.fromARGB(255, 78, 131, 110),
+                          Color.fromARGB(146, 57, 122, 97),
                         ],
                       ),
                       border: Border.all(width: 3, color: Colors.black26),
@@ -45,7 +45,7 @@ class Dwaitlist extends StatelessWidget {
                         // Image takes half the height
                         Container(
                           width: double.infinity,
-                          height: parentHeight * 0.6,
+                          height: parentHeight * 0.55,
                           decoration: BoxDecoration(
                             border: Border.symmetric(
                               horizontal: BorderSide(width: 2),
@@ -74,19 +74,21 @@ class Dwaitlist extends StatelessWidget {
                             width: parentHeight * 0.7,
                             color: const Color.fromARGB(220, 222, 233, 223),
                             child: const Text(
-                              "Title of app",
+                              "Studipal",
+                              textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontWeight: FontWeight.w500,
+                                fontWeight: FontWeight.w900,
                                 fontSize: 20,
+                                color: Color.fromARGB(157, 0, 0, 0),
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 15),
                         Container(
                           padding: EdgeInsets.all(10),
                           width: parentHeight * 0.8,
-                          height: parentHeight * 0.1,
+                          height: parentHeight * 0.15,
 
                           decoration: BoxDecoration(
                             color: Colors.white24,
@@ -101,7 +103,7 @@ class Dwaitlist extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(height: 15),
+                        SizedBox(height: 10),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [

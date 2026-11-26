@@ -123,40 +123,53 @@ class _MobileLayoutState extends State<MobileLayout> {
             ],
           ),
           const SizedBox(height: 30),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            padding: const EdgeInsets.all(12),
-            width: widget.constraints.maxWidth * 0.85,
-            decoration: BoxDecoration(
-              border: Border.all(
-                width: 6,
-                color: const Color.fromARGB(115, 80, 39, 24),
+          InkWell(
+            onTap: () {
+              if (whoami == "I am Andrew Muyunda") {
+                setState(() {
+                  whoami = "Powered By 1 AM";
+                });
+              } else {
+                setState(() {
+                  whoami = "I am Andrew Muyunda";
+                });
+              }
+            },
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.all(12),
+              width: widget.constraints.maxWidth * 0.85,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  width: 6,
+                  color: const Color.fromARGB(115, 80, 39, 24),
+                ),
+                borderRadius: BorderRadius.circular(15),
               ),
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Opacity(
-              opacity: 0.7,
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      width: 2,
-                      color: const Color.fromARGB(87, 34, 67, 117),
-                    ),
-                    borderRadius: BorderRadius.circular(15),
-                    image: DecorationImage(
-                      image: (whoami == "I am Andrew Muyunda")
-                          ? AssetImage("lib/assets/self.jpg")
-                          : AssetImage("lib/assets/logo.jpg"),
-                      fit: BoxFit.cover,
+              child: Opacity(
+                opacity: 0.7,
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        width: 2,
+                        color: const Color.fromARGB(87, 34, 67, 117),
+                      ),
+                      borderRadius: BorderRadius.circular(15),
+                      image: DecorationImage(
+                        image: (whoami == "I am Andrew Muyunda")
+                            ? AssetImage("lib/assets/pro2.png")
+                            : AssetImage("lib/assets/logo.jpg"),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 30),
           InkWell(
             onTap: () {
               if (whoami == "I am Andrew Muyunda") {
@@ -170,6 +183,7 @@ class _MobileLayoutState extends State<MobileLayout> {
               }
             },
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   whoami,
@@ -178,7 +192,9 @@ class _MobileLayoutState extends State<MobileLayout> {
                   ),
                 ),
                 Icon(
-                  Icons.touch_app_outlined,
+                  (whoami == "I am Andrew Muyunda")
+                      ? Icons.arrow_upward_outlined
+                      : Icons.touch_app_outlined,
                   color: const Color.fromARGB(186, 65, 42, 33),
                 ),
               ],

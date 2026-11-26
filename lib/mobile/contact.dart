@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import 'package:url_launcher/url_launcher.dart';
+import "package:firebase_database/firebase_database.dart";
 
 class Contact extends StatefulWidget {
   const Contact({super.key});
@@ -14,50 +15,37 @@ class _WaitlistState extends State<Contact> {
   final emailController = TextEditingController();
   final messageController = TextEditingController();
 
-  Future<void> _launchEmail() async {
-    final userEmail = emailController.text.trim();
-    final message = messageController.text.trim();
-
-    // Build a nice body that includes the user's email
-
-    final uri = Uri(
-      scheme: 'mailto',
-      path: 'sleepypanda.support@gmail.com',
-      query: Uri(
-        queryParameters: {'subject': 'Contact from app', 'body': message},
-      ).query,
+  void _handleSubmit() {
+    DatabaseReference databaseRef = FirebaseDatabase.instance.ref(
+      "Sleepypanda/contact_messages",
     );
 
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication, // Opens in browser / Gmail app
-      );
-    } else {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Could not open Gmail')));
-      }
-      setState(() => submitted = false);
+    String email = emailController.text.trim();
+    String message = messageController.text.trim();
+
+    if (email.isNotEmpty && message.isNotEmpty) {
+      databaseRef
+          .push()
+          .set({
+            "email": email,
+            "message": message,
+            "timestamp": DateTime.now().toIso8601String(),
+            "app": "My Personal Canvas",
+          })
+          .then((_) {
+            setState(() {
+              submitted = true;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text("Message submitted successfully!"),
+                ),
+              );
+            });
+          })
+          .catchError((error) {
+            print("Error submitting message: $error");
+          });
     }
-  }
-
-  void _handleSubmit() {
-    if (emailController.text.trim().isEmpty ||
-        messageController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please fill both fields')));
-      return;
-    }
-
-    setState(() => submitted = true);
-
-    debugPrint('Email: ${emailController.text}');
-    debugPrint('Message: ${messageController.text}');
-
-    _launchEmail();
   }
 
   @override

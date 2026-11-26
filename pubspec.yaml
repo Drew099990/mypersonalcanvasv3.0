@@ -35,6 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   url_launcher: ^6.3.2
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
+  firebase_database: ^13.1.0
+  firebase_storage: ^14.1.0
+  file_picker: ^13.4.1
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +68,9 @@ flutter:
     - lib/assets/logo.jpg
     - lib/assets/self.jpg
     - lib/assets/self2.jpg
+    - lib/assets/pro.jpg
+    - lib/assets/pro2.png
+    - lib/assets/profile.jpg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

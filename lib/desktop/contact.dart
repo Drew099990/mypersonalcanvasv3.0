@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import "package:firebase_database/firebase_database.dart";
 
 class Dcontact extends StatefulWidget {
   const Dcontact({super.key});
@@ -50,22 +51,36 @@ class _DcontactState extends State<Dcontact> {
   }
 
   void _handleSubmit() {
-    if (emailController.text.trim().isEmpty ||
-        messageController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please fill both fields')));
-      return;
+    DatabaseReference databaseRef = FirebaseDatabase.instance.ref(
+      "Sleepypanda/contact_messages",
+    );
+
+    String email = emailController.text.trim();
+    String message = messageController.text.trim();
+
+    if (email.isNotEmpty && message.isNotEmpty) {
+      databaseRef
+          .push()
+          .set({
+            "email": email,
+            "message": message,
+            "timestamp": DateTime.now().toIso8601String(),
+            "app": "My Personal Canvas",
+          })
+          .then((_) {
+            setState(() {
+              submitted = true;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text("Message submitted successfully!"),
+                ),
+              );
+            });
+          })
+          .catchError((error) {
+            print("Error submitting message: $error");
+          });
     }
-
-    setState(() => submitted = true);
-
-    // TODO: Replace with real API / Formspree / EmailJS / Firebase etc.
-    debugPrint('Email: ${emailController.text}');
-    debugPrint('Message: ${messageController.text}');
-
-    // Optional: open mail client with the message already filled
-    _launchEmail();
   }
 
   @override

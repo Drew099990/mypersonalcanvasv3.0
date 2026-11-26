@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "66089217068",
+    "project_id": "my-personal-canvas",
+    "storage_bucket": "my-personal-canvas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:66089217068:android:29984f2908f827bf127589",
+        "android_client_info": {
+          "package_name": "com.example.mypersonalcanvas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMBdtV4WfM6sORz2WqfWzhXtpOGr3Gu5o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,16 +1,28 @@
 import "package:flutter/material.dart";
+import "package:firebase_database/firebase_database.dart";
 
 class Dashboard extends StatefulWidget {
-  Dashboard({super.key});
+  const Dashboard({super.key});
 
   @override
   State<Dashboard> createState() => _DashboardState();
 }
 
 class _DashboardState extends State<Dashboard> {
-  String? _selectedvalue;
+  String? _selectedPage;
   String? page = "unselected";
-  String? value = "free";
+  String? _priceType = "free";
+  late final Stream<DatabaseEvent> _messageStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _messageStream = loadMessages.onValue;
+  }
+
+  DatabaseReference get loadMessages =>
+      FirebaseDatabase.instance.ref("Sleepypanda/contact_messages");
+
   @override
   Widget build(BuildContext context) {
     Size screen = MediaQuery.of(context).size;
@@ -41,80 +53,99 @@ class _DashboardState extends State<Dashboard> {
             child: SizedBox(
               height: screen.height * 0.3,
 
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    margin: EdgeInsets.all(10),
-                    width: screen.width * 0.4,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      border: Border.all(
-                        width: 3,
-                        color: const Color.fromARGB(162, 4, 54, 42),
-                      ),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          "sleepypanda@gmail.com",
-                          style: TextStyle(fontSize: 12),
-                        ),
+              child: StreamBuilder<DatabaseEvent>(
+                stream: _messageStream,
+                builder:
+                    (
+                      BuildContext context,
+                      AsyncSnapshot<DatabaseEvent> snapshot,
+                    ) {
+                      if (snapshot.hasError) {
+                        return Center(
+                          child: Text(
+                            "Unable to load messages: ${snapshot.error}",
+                          ),
+                        );
+                      }
+                      if (!snapshot.hasData) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
 
-                        Divider(height: 10),
+                      return ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: snapshot.data!.snapshot.children.length,
+                        itemBuilder: (context, index) {
+                          final messageSnapshot = snapshot
+                              .data!
+                              .snapshot
+                              .children
+                              .elementAt(index);
+                          final messageData =
+                              messageSnapshot.value as Map<dynamic, dynamic>?;
 
-                        Text(
-                          "hi i was just getting in contact to thank you for ",
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    margin: EdgeInsets.all(10),
-                    width: screen.width * 0.4,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      border: Border.all(
-                        width: 3,
-                        color: const Color.fromARGB(162, 4, 54, 42),
-                      ),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          "sleepypanda@gmail.com",
-                          style: TextStyle(fontSize: 12),
-                        ),
+                          if (messageData != null) {
+                            final email = messageData['email'] ?? '';
+                            final message = messageData['message'] ?? '';
+                            final timestamp = messageData['timestamp'] ?? '';
+                            final app = messageData['app'] ?? 'here';
+                            return Container(
+                              padding: EdgeInsets.all(10),
+                              margin: EdgeInsets.all(10),
+                              width: screen.width * 0.4,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(15),
+                                border: Border.all(
+                                  width: 3,
+                                  color: const Color.fromARGB(162, 4, 54, 42),
+                                ),
+                              ),
+                              child: Column(
+                                children: [
+                                  Text(email, style: TextStyle(fontSize: 12)),
 
-                        Divider(height: 10),
+                                  Divider(height: 10),
 
-                        Text(
-                          "hi i was just getting in contact to thank you for ",
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    margin: EdgeInsets.all(10),
-                    width: screen.width * 0.4,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      border: Border.all(width: 3, color: Colors.black45),
-                    ),
-                    child: Text("hi"),
-                  ),
-                ],
+                                  Text(message),
+                                  Expanded(child: SizedBox(height: 0)),
+                                  Text(
+                                    "from $app",
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.black45,
+                                    ),
+                                  ),
+                                  Text(
+                                    "Sent at: $timestamp".substring(0, 19),
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.black45,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          } else {
+                            return const SizedBox.shrink();
+                          }
+                        },
+                      );
+                    },
               ),
             ),
           ),
 
           //bottom half
           Container(
-            color: const Color.fromARGB(162, 4, 54, 42),
+            height: screen.height * 0.55,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: AlignmentGeometry.bottomStart,
+                colors: [
+                  const Color.fromARGB(162, 4, 54, 42),
+                  const Color.fromARGB(160, 74, 129, 115),
+                ],
+              ),
+            ),
             child: Column(
               children: [
                 Divider(
@@ -192,7 +223,7 @@ class _DashboardState extends State<Dashboard> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           DropdownButton(
-                            value: value,
+                            value: _priceType,
                             hint: Text("Text"),
                             items: [
                               DropdownMenuItem(
@@ -205,14 +236,15 @@ class _DashboardState extends State<Dashboard> {
                               ),
                             ],
                             onChanged: (value) {
+                              if (value == null) return;
                               setState(() {
-                                _selectedvalue = value!;
+                                _priceType = value;
                                 page = value;
                               });
                             },
                           ),
                           DropdownButton(
-                            value: _selectedvalue,
+                            value: _selectedPage,
                             hint: Text("choose page"),
                             items: [
                               DropdownMenuItem(
@@ -233,8 +265,9 @@ class _DashboardState extends State<Dashboard> {
                               ),
                             ],
                             onChanged: (value) {
+                              if (value == null) return;
                               setState(() {
-                                _selectedvalue = value!;
+                                _selectedPage = value;
                                 page = value;
                               });
                             },
