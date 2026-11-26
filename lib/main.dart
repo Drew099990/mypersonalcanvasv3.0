@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import "package:firebase_core/firebase_core.dart";
 
 import "firebase_options.dart";
-import "screen/home.dart";
 import "screen/splash.dart";
 
 void main() async {
@@ -50,4 +49,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: "My Personal Canvas",
-      h
+      home: const SplashPage(),
+    );
+  }
+}
