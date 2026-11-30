@@ -1,5 +1,7 @@
 import "package:flutter/material.dart";
 
+import "RCourse.dart";
+
 class Dcourses extends StatelessWidget {
   const Dcourses({super.key});
 
@@ -107,36 +109,31 @@ class Dcourses extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Container(
-                              padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
-                              decoration: BoxDecoration(
-                                color: Colors.white54,
-                                border: Border.all(
-                                  color: const Color.fromARGB(181, 29, 71, 40),
-                                  width: 3,
+                            InkWell(
+                              onTap: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (context) => RCourse(),
+                                  ),
+                                );
+                                // Handle tap event here
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: Colors.white54,
+                                  border: Border.all(
+                                    color: Colors.black54,
+                                    width: 3,
+                                  ),
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              child: Text(
-                                "watch demo",
-                                style: TextStyle(fontWeight: FontWeight.w400),
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: Colors.white54,
-                                border: Border.all(
-                                  color: Colors.black54,
-                                  width: 3,
-                                ),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              child: Text(
-                                "Enroll in Course",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: const Color.fromARGB(197, 0, 0, 0),
+                                child: Text(
+                                  "Enroll in Course",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color.fromARGB(197, 0, 0, 0),
+                                  ),
                                 ),
                               ),
                             ),

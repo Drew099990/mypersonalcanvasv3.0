@@ -19,6 +19,7 @@ class MobileLayout extends StatefulWidget {
 
 class _MobileLayoutState extends State<MobileLayout> {
   String whoami = "powered by 1 A.M";
+  DateTime currentDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -191,16 +192,61 @@ class _MobileLayoutState extends State<MobileLayout> {
                     color: const Color.fromARGB(186, 65, 42, 33),
                   ),
                 ),
-                Icon(
-                  (whoami == "I am Andrew Muyunda")
-                      ? Icons.arrow_upward_outlined
-                      : Icons.touch_app_outlined,
-                  color: const Color.fromARGB(186, 65, 42, 33),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Icon(
+                    (whoami == "I am Andrew Muyunda")
+                        ? Icons.arrow_upward_outlined
+                        : Icons.touch_app_outlined,
+                    color: const Color.fromARGB(186, 65, 42, 33),
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 30),
+          const SizedBox(height: 10),
+          Row(
+            spacing: 10,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: (whoami == "I am Andrew Muyunda")
+                      ? const Color.fromARGB(185, 211, 204, 201)
+                      : const Color.fromARGB(186, 65, 42, 33),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: (whoami == "I am Andrew Muyunda")
+                      ? const Color.fromARGB(186, 65, 42, 33)
+                      : const Color.fromARGB(185, 211, 204, 201),
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 20),
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: const Color.fromARGB(34, 65, 42, 33),
+                width: 2,
+              ),
+            ),
+            child: Text(
+              "© 2025 - ${currentDate.year} Sleepy Panda. All rights reserved.",
+              style: TextStyle(
+                color: Color.fromARGB(186, 65, 42, 33),
+                fontSize: 12,
+              ),
+            ),
+          ),
         ],
       ),
     );

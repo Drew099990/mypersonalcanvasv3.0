@@ -13,6 +13,8 @@ class _DashboardState extends State<Dashboard> {
   String? page = "unselected";
   String? _priceType = "free";
   late final Stream<DatabaseEvent> _messageStream;
+  final TextEditingController _Title = TextEditingController();
+  final TextEditingController _Description = TextEditingController();
 
   @override
   void initState() {
@@ -22,6 +24,10 @@ class _DashboardState extends State<Dashboard> {
 
   DatabaseReference get loadMessages =>
       FirebaseDatabase.instance.ref("Sleepypanda/contact_messages");
+
+  DatabaseReference addPost(String location) {
+    return FirebaseDatabase.instance.ref("Sleepypanda/Posts/$location");
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,13 +45,39 @@ class _DashboardState extends State<Dashboard> {
       body: ListView(
         children: [
           SizedBox(height: 10),
-          Text(
-            "  Messages",
-            textAlign: TextAlign.left,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: const Color.fromARGB(255, 43, 88, 49),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "  Messages",
+                textAlign: TextAlign.left,
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: const Color.fromARGB(255, 43, 88, 49),
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    width: 3,
+                    color: const Color.fromARGB(29, 0, 0, 0),
+                  ),
+                ),
+                child: InkWell(
+                  onTap: () {
+                    loadMessages.remove();
+                  },
+                  child: Row(
+                    children: [
+                      Text("  Clear Messages  "),
+                      Icon(Icons.clear_outlined, color: Colors.black45),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
 
           Padding(
@@ -67,6 +99,13 @@ class _DashboardState extends State<Dashboard> {
                           ),
                         );
                       }
+                      if (snapshot.data == null ||
+                          snapshot.data!.snapshot.value == null) {
+                        return const Center(
+                          child: Text("No messages available."),
+                        );
+                      }
+
                       if (!snapshot.hasData) {
                         return const Center(child: CircularProgressIndicator());
                       }
@@ -198,6 +237,7 @@ class _DashboardState extends State<Dashboard> {
                         height: 60,
                         width: screen.width * 0.7,
                         child: TextField(
+                          controller: _Title,
                           enabled: true,
                           decoration: InputDecoration(
                             counterText: "Title",
@@ -210,6 +250,7 @@ class _DashboardState extends State<Dashboard> {
                         height: 70,
                         width: screen.width * 0.6,
                         child: TextField(
+                          controller: _Description,
                           maxLines: 3,
                           enabled: true,
                           decoration: InputDecoration(
@@ -272,19 +313,28 @@ class _DashboardState extends State<Dashboard> {
                               });
                             },
                           ),
-                          Container(
-                            margin: EdgeInsets.fromLTRB(10, 0, 0, 0),
-                            padding: EdgeInsets.all(4),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                              border: Border.all(
-                                width: 3,
-                                color: Colors.black45,
+                          InkWell(
+                            onTap: () {
+                              addPost(_selectedPage ?? "unselected").set({
+                                "title": _Title.text,
+                                "description": _Description.text,
+                                "priceType": _priceType,
+                              });
+                            },
+                            child: Container(
+                              margin: EdgeInsets.fromLTRB(10, 0, 0, 0),
+                              padding: EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(15),
+                                border: Border.all(
+                                  width: 3,
+                                  color: Colors.black45,
+                                ),
                               ),
-                            ),
-                            child: Text(
-                              "Submit",
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                              child: Text(
+                                "Submit",
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ),
                           ),
                         ],

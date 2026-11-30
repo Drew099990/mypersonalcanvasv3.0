@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:firebase_database/firebase_database.dart";
 
 class Dwaitlist extends StatelessWidget {
   const Dwaitlist({super.key});
@@ -107,36 +108,33 @@ class Dwaitlist extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Container(
-                              padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
-                              decoration: BoxDecoration(
-                                color: Colors.white54,
-                                border: Border.all(
-                                  color: const Color.fromARGB(181, 29, 71, 40),
-                                  width: 3,
+                            InkWell(
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return const _BetaSignupDialog(
+                                      appName: "Studipal",
+                                    );
+                                  },
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: Colors.white54,
+                                  border: Border.all(
+                                    color: Colors.black54,
+                                    width: 3,
+                                  ),
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              child: Text(
-                                "watch demo",
-                                style: TextStyle(fontWeight: FontWeight.w400),
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: Colors.white54,
-                                border: Border.all(
-                                  color: Colors.black54,
-                                  width: 3,
-                                ),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              child: Text(
-                                "become a Beta Tester?",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: const Color.fromARGB(197, 0, 0, 0),
+                                child: Text(
+                                  "become a Beta Tester?",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color.fromARGB(197, 0, 0, 0),
+                                  ),
                                 ),
                               ),
                             ),
@@ -151,6 +149,131 @@ class Dwaitlist extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _BetaSignupDialog extends StatefulWidget {
+  const _BetaSignupDialog({required this.appName});
+
+  final String appName;
+
+  @override
+  State<_BetaSignupDialog> createState() => _BetaSignupDialogState();
+}
+
+class _BetaSignupDialogState extends State<_BetaSignupDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  bool _isSubmitting = false;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    setState(() => _isSubmitting = true);
+    final messenger = ScaffoldMessenger.of(context);
+
+    try {
+      await FirebaseDatabase.instance
+          .ref("Sleepypanda/contact_messages")
+          .push()
+          .set({
+            "email": _emailController.text.trim(),
+            "message": "User signed up for beta waitlist",
+            "app": widget.appName,
+            "timestamp": DateTime.now().toIso8601String(),
+          });
+
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text("You're on the ${widget.appName} beta waitlist!"),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isSubmitting = false);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text("Could not submit your email. Please try again."),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      insetPadding: const EdgeInsets.all(24),
+      title: const Text(
+        "Become a Beta Tester",
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: Color.fromARGB(197, 16, 44, 28),
+        ),
+      ),
+      content: SizedBox(
+        width: 360,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text("Enter your email to signup for ${widget.appName} (～￣▽￣)～."),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _emailController,
+                enabled: !_isSubmitting,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _submit(),
+                autofillHints: const [AutofillHints.email],
+                decoration: const InputDecoration(
+                  hintText: "sleepy@panda.com",
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+                validator: (value) {
+                  final email = value?.trim() ?? "";
+                  if (email.isEmpty) return "Email is required";
+                  if (!RegExp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$").hasMatch(email)) {
+                    return "Enter a valid email";
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 20),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(),
+          child: const Text("Cancel", style: TextStyle(color: Colors.black54)),
+        ),
+        FilledButton(
+          onPressed: _isSubmitting ? null : _submit,
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color.fromARGB(166, 11, 81, 99),
+          ),
+          child: _isSubmitting
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text("Submit"),
+        ),
+      ],
     );
   }
 }

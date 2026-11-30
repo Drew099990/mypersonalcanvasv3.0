@@ -45,7 +45,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       key: const ValueKey("app-splash"),
-      backgroundColor: const Color.fromARGB(176, 11, 99, 58),
+      backgroundColor: const Color.fromARGB(221, 209, 238, 218),
       body: Center(
         child: RotationTransition(
           turns: _rotationController,

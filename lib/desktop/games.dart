@@ -1,7 +1,49 @@
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:url_launcher/url_launcher.dart";
 
 class Dgame extends StatelessWidget {
   const Dgame({super.key});
+
+  static const String _androidDownloadUrl = "";
+  static const String _webVersionUrl = "";
+
+  Future<void> _openConfiguredUrl(
+    BuildContext context,
+    String url, {
+    required String notConfiguredMessage,
+    required String openFailedMessage,
+  }) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final trimmedUrl = url.trim();
+
+    if (trimmedUrl.isEmpty) {
+      messenger.showSnackBar(SnackBar(content: Text(notConfiguredMessage)));
+      return;
+    }
+
+    final uri = Uri.tryParse(trimmedUrl);
+    if (uri == null ||
+        !uri.hasAuthority ||
+        (uri.scheme != "https" && uri.scheme != "http")) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text("The link is not a valid web URL.")),
+      );
+      return;
+    }
+
+    try {
+      final didOpen = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!didOpen) {
+        messenger.showSnackBar(SnackBar(content: Text(openFailedMessage)));
+      }
+    } on PlatformException {
+      messenger.showSnackBar(SnackBar(content: Text(openFailedMessage)));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -106,36 +148,137 @@ class Dgame extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Container(
-                              padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
-                              decoration: BoxDecoration(
-                                color: Colors.white54,
-                                border: Border.all(
-                                  color: const Color.fromARGB(181, 29, 71, 40),
-                                  width: 3,
+                            InkWell(
+                              onTap: () => ScaffoldMessenger.of(context)
+                                  .showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        "Currently unavailable, please check back later",
+                                      ),
+                                    ),
+                                  ),
+
+                              child: Container(
+                                padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
+                                decoration: BoxDecoration(
+                                  color: Colors.white54,
+                                  border: Border.all(
+                                    color: const Color.fromARGB(
+                                      129,
+                                      29,
+                                      71,
+                                      40,
+                                    ),
+                                    width: 3,
+                                  ),
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              child: Text(
-                                "watch demo",
-                                style: TextStyle(fontWeight: FontWeight.w400),
+                                child: Text(
+                                  "watch demo",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black54,
+                                  ),
+                                ),
                               ),
                             ),
-                            Container(
-                              padding: EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: Colors.white54,
-                                border: Border.all(
-                                  color: Colors.black54,
-                                  width: 3,
+                            InkWell(
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (dialogContext) => AlertDialog(
+                                    title: const Text(
+                                      "Proceed to Download",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Color.fromARGB(143, 8, 48, 116),
+                                      ),
+                                    ),
+                                    content: SizedBox(
+                                      width: 200,
+                                      child: const Text(
+                                        "Huddle is currently available for mobile only but is accessible using web version for Desktop",
+                                        maxLines: 3,
+                                      ),
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.of(dialogContext).pop(),
+                                        child: const Text(
+                                          "Cancel",
+                                          style: TextStyle(
+                                            color: Color.fromARGB(
+                                              160,
+                                              8,
+                                              48,
+                                              116,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: () {
+                                          Navigator.of(dialogContext).pop();
+                                          _openConfiguredUrl(
+                                            context,
+                                            _androidDownloadUrl,
+                                            notConfiguredMessage: "The Android download link hasn't been added yet.",
+                                            openFailedMessage: "Could not open the Android download link.",
+                                          );
+                                        },
+                                        child: const Text(
+                                          "Download for Android",
+                                          style: TextStyle(
+                                            color: Color.fromARGB(
+                                              160,
+                                              8,
+                                              48,
+                                              116,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      FilledButton(
+                                        style: FilledButton.styleFrom(
+                                          backgroundColor: const Color.fromARGB(
+                                            147,
+                                            13,
+                                            57,
+                                            133,
+                                          ),
+                                        ),
+                                        onPressed: () {
+                                          Navigator.of(dialogContext).pop();
+                                          _openConfiguredUrl(
+                                            context,
+                                            _webVersionUrl,
+                                            notConfiguredMessage: "The web version link hasn't been added yet.",
+                                            openFailedMessage: "Could not open the web version.",
+                                          );
+                                        },
+                                        child: const Text("Go to web"),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: Colors.white54,
+                                  border: Border.all(
+                                    color: Colors.black54,
+                                    width: 3,
+                                  ),
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              child: Text(
-                                "become Beta Tester?",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: const Color.fromARGB(197, 0, 0, 0),
+                                child: Text(
+                                  "Download",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color.fromARGB(197, 0, 0, 0),
+                                  ),
                                 ),
                               ),
                             ),

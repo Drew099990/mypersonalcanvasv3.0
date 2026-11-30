@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:firebase_database/firebase_database.dart";
+import "package:flutter/services.dart";
 
 class Ddashboard extends StatefulWidget {
   const Ddashboard({super.key});
@@ -186,11 +187,27 @@ class _DdashboardState extends State<Ddashboard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            email,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                email,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 12),
+              ),
+              InkWell(
+                onTap: () {
+                  Clipboard.setData(ClipboardData(text: email)).then((_) {
+                    if (!mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text("Email copied")),
+                    );
+                  });
+                },
+                child: Icon(Icons.copy, size: 15, color: Colors.black45),
+              ),
+            ],
           ),
           const Divider(height: 18),
           Expanded(
