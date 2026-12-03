@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import "package:firebase_database/firebase_database.dart";
 
+import "hover_effect.dart";
+
 class Dcontact extends StatefulWidget {
   const Dcontact({super.key});
 
@@ -30,7 +32,7 @@ class _DcontactState extends State<Dcontact> {
   Future<void> _launchEmail() async {
     final uri = Uri(
       scheme: 'mailto',
-      path: 'sleepypanda.support@gmail.com',
+      path: 'home.sleepypanda@outlook.com',
       queryParameters: {
         'subject': 'Contact from SleepyPanda Website',
         'body': messageController.text.isNotEmpty
@@ -172,41 +174,43 @@ class _DcontactState extends State<Dcontact> {
                   // Submit Button
                   Padding(
                     padding: const EdgeInsets.all(20.0),
-                    child: InkWell(
-                      onTap: submitted ? null : _handleSubmit,
-                      borderRadius: BorderRadius.circular(15),
-                      child: Container(
-                        height: screenHeight * 0.08,
-                        width: screenWidth * 0.44,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(15),
-                          gradient: LinearGradient(
-                            begin: AlignmentGeometry.topStart,
-                            end: AlignmentGeometry.bottomStart,
-                            colors: [
-                              const Color.fromARGB(225, 242, 245, 243),
-                              const Color.fromARGB(225, 242, 245, 243),
+                    child: DesktopHoverEffect(
+                      child: InkWell(
+                        onTap: submitted ? null : _handleSubmit,
+                        borderRadius: BorderRadius.circular(15),
+                        child: Container(
+                          height: screenHeight * 0.08,
+                          width: screenWidth * 0.44,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            gradient: LinearGradient(
+                              begin: AlignmentGeometry.topStart,
+                              end: AlignmentGeometry.bottomStart,
+                              colors: [
+                                const Color.fromARGB(225, 242, 245, 243),
+                                const Color.fromARGB(225, 242, 245, 243),
 
-                              const Color.fromARGB(115, 59, 107, 65),
-                            ],
+                                const Color.fromARGB(115, 59, 107, 65),
+                              ],
+                            ),
+                            border: Border.all(
+                              width: 3,
+                              color: const Color.fromARGB(174, 41, 16, 7),
+                            ),
                           ),
-                          border: Border.all(
-                            width: 3,
-                            color: const Color.fromARGB(174, 41, 16, 7),
-                          ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          submitted
-                              ? 'Submitted • Thanks for reaching out!'
-                              : 'Submit',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: submitted
-                                ? const Color.fromARGB(255, 90, 122, 148)
-                                : const Color.fromARGB(174, 41, 16, 7),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
+                          alignment: Alignment.center,
+                          child: Text(
+                            submitted
+                                ? 'Submitted • Thanks for reaching out!'
+                                : 'Submit',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: submitted
+                                  ? const Color.fromARGB(255, 90, 122, 148)
+                                  : const Color.fromARGB(174, 41, 16, 7),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                            ),
                           ),
                         ),
                       ),
@@ -252,11 +256,13 @@ class _DcontactState extends State<Dcontact> {
                       MouseRegion(
                         onEnter: (_) => setState(() => isEmailHovered = true),
                         onExit: (_) => setState(() => isEmailHovered = false),
-                        child: Socials(
-                          icon: Icons.email_outlined,
-                          text: 'sleepypanda.support@gmail.com',
-                          isHovered: isEmailHovered,
-                          onTap: _launchEmail,
+                        child: DesktopHoverEffect(
+                          child: Socials(
+                            icon: Icons.email_outlined,
+                            text: 'home.sleepypanda@outlook.com',
+                            isHovered: isEmailHovered,
+                            onTap: _launchEmail,
+                          ),
                         ),
                       ),
 
@@ -266,12 +272,14 @@ class _DcontactState extends State<Dcontact> {
                       MouseRegion(
                         onEnter: (_) => setState(() => isGithubHovered = true),
                         onExit: (_) => setState(() => isGithubHovered = false),
-                        child: Socials(
-                          icon: Icons.code,
-                          text: 'github.com/sleepypanda',
-                          isHovered: isGithubHovered,
-                          onTap: () => launchUrl(
-                            Uri.parse('https://github.com/sleepypanda'),
+                        child: DesktopHoverEffect(
+                          child: Socials(
+                            icon: Icons.code,
+                            text: 'github.com/sleepypanda',
+                            isHovered: isGithubHovered,
+                            onTap: () => launchUrl(
+                              Uri.parse('https://github.com/sleepypanda'),
+                            ),
                           ),
                         ),
                       ),
@@ -284,13 +292,15 @@ class _DcontactState extends State<Dcontact> {
                             setState(() => isLinkedInHovered = true),
                         onExit: (_) =>
                             setState(() => isLinkedInHovered = false),
-                        child: Socials(
-                          icon: Icons.business,
-                          text: 'linkedin.com/andrewmuyunda',
-                          isHovered: isLinkedInHovered,
-                          onTap: () => launchUrl(
-                            Uri.parse(
-                              'https://www.linkedin.com/in/andrew-muyunda-725a98312',
+                        child: DesktopHoverEffect(
+                          child: Socials(
+                            icon: Icons.business,
+                            text: 'linkedin.com/andrewmuyunda',
+                            isHovered: isLinkedInHovered,
+                            onTap: () => launchUrl(
+                              Uri.parse(
+                                'https://www.linkedin.com/in/andrew-muyunda-725a98312',
+                              ),
                             ),
                           ),
                         ),

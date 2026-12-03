@@ -40,6 +40,7 @@ dependencies:
   firebase_database: ^13.1.0
   firebase_storage: ^14.1.0
   file_picker: ^13.4.1
+  image: ^4.13.1
 
 dev_dependencies:
   flutter_test:
@@ -71,6 +72,7 @@ flutter:
     - lib/assets/pro.jpg
     - lib/assets/pro2.png
     - lib/assets/profile.jpg
+    - lib/assets/hud7.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

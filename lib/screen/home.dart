@@ -5,8 +5,11 @@ import "package:mypersonalcanvas/desktop/apps.dart";
 import "package:mypersonalcanvas/desktop/Course.dart";
 import "package:mypersonalcanvas/desktop/games.dart";
 import "package:mypersonalcanvas/desktop/support.dart";
+import "package:mypersonalcanvas/desktop/hover_effect.dart";
 import "package:mypersonalcanvas/desktop/Login.dart";
 import "package:mypersonalcanvas/mobile/home.dart";
+import "package:flutter/services.dart";
+import "package:url_launcher/url_launcher.dart";
 
 // import mobile if needed
 
@@ -65,6 +68,15 @@ int chosen = 0;
 class _DesktopLayoutState extends State<DesktopLayout> {
   // 0 = Home, 1 = Waitlist, 2 = Apps, 3 = Games, 4 = Courses, 5 = Contact
 
+  Widget _navButton(String title, int destination) {
+    return DesktopHoverEffect(
+      child: InkWell(
+        onTap: () => setState(() => chosen = destination),
+        child: TopNav(title, isSelected: chosen == destination),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -72,100 +84,113 @@ class _DesktopLayoutState extends State<DesktopLayout> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            (chosen != 0)
-                ? InkWell(
-                    onTap: () => setState(() => chosen = 0),
-                    child: TopNav("Home", isSelected: chosen == 0),
-                  )
-                : SizedBox(),
-            InkWell(
-              onTap: () => setState(() => chosen = 1),
-              child: TopNav("waiting lists", isSelected: chosen == 1),
-            ),
-            InkWell(
-              onTap: () => setState(() => chosen = 2),
-              child: TopNav("Apps", isSelected: chosen == 2),
-            ),
-            InkWell(
-              onTap: () => setState(() => chosen = 4),
-              child: TopNav("Courses", isSelected: chosen == 4),
-            ),
-            InkWell(
-              onTap: () => setState(() => chosen = 3),
-              child: TopNav("Games", isSelected: chosen == 3),
-            ),
-
-            InkWell(
-              onTap: () => setState(() => chosen = 5),
-              child: TopNav("Contact Us", isSelected: chosen == 5),
-            ),
+            if (chosen != 0) _navButton("Home", 0),
+            _navButton("waiting lists", 1),
+            _navButton("Apps", 2),
+            _navButton("Courses", 4),
+            _navButton("Games", 3),
+            _navButton("Contact Us", 5),
             (chosen == 5 || chosen == 6)
-                ? InkWell(
-                    onTap: () => {
-                      showDialog(
-                        context: context,
-                        builder: (_) => AlertDialog(
-                          backgroundColor: const Color.fromARGB(
-                            230,
-                            199,
-                            233,
-                            214,
-                          ),
-                          content: Container(
-                            margin: EdgeInsets.all(30),
-                            padding: EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                width: 3,
-                                color: const Color.fromARGB(214, 25, 66, 35),
+                ? DesktopHoverEffect(
+                    child: InkWell(
+                      onTap: () => {
+                        showDialog(
+                          context: context,
+                          builder: (_) => AlertDialog(
+                            backgroundColor: const Color.fromARGB(
+                              230,
+                              199,
+                              233,
+                              214,
+                            ),
+                            content: Container(
+                              margin: EdgeInsets.all(30),
+                              padding: EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  width: 3,
+                                  color: const Color.fromARGB(214, 25, 66, 35),
+                                ),
+                                borderRadius: BorderRadius.circular(15),
+                                gradient: LinearGradient(
+                                  colors: [
+                                    const Color.fromARGB(255, 234, 240, 237),
+                                    Color.fromARGB(146, 159, 209, 187),
+                                  ],
+                                ),
                               ),
-                              borderRadius: BorderRadius.circular(15),
-                              gradient: LinearGradient(
-                                colors: [
-                                  const Color.fromARGB(255, 234, 240, 237),
-                                  Color.fromARGB(146, 159, 209, 187),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    "Support Sleepy Panda",
+                                    style: TextStyle(
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                  SizedBox(height: 30),
+                                  Text(
+                                    "Helle there ,thanks for wanting to supoort  ",
+                                    style: TextStyle(
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  ),
+                                  Text(
+                                    "sleepy panda and aiding us in continue making more of what you love",
+                                    style: TextStyle(
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  ),
+                                  Text(
+                                    "any help given goes a long way",
+                                    style: TextStyle(
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  ),
+                                  SizedBox(height: 40),
+                                  SizedBox(height: 10),
+                                  InkWell(
+                                    onTap: () {
+                                      launchUrl(
+                                        mode: LaunchMode.externalApplication,
+                                        Uri.parse(
+                                          "https://web.facebook.com/profile.php?id=61577912963020",
+                                        ),
+                                      );
+                                    },
+                                    child: TopNav("Follow our Socials"),
+                                  ),
+                                  SizedBox(height: 10),
+                                  InkWell(
+                                    onTap: () {
+                                      Clipboard.setData(
+                                        ClipboardData(
+                                          text: "https://www.sleepypanda.com",
+                                        ),
+                                      );
+
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                "Link copied to clipboard!",
+                                              ),
+                                            ),
+                                          );
+                                    },
+                                    child: TopNav("Share with other"),
+                                  ),
+                                  SizedBox(height: 10),
+                                  TopNav("Donate"),
+                                  SizedBox(height: 2),
                                 ],
                               ),
                             ),
-                            child: Column(
-                              children: [
-                                Text(
-                                  "Support Sleepy Panda",
-
-                                  style: TextStyle(
-                                    fontSize: 30,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                                SizedBox(height: 30),
-                                Text(
-                                  "Helle there ,thanks for wanting to supoort  ",
-                                  style: TextStyle(fontStyle: FontStyle.italic),
-                                ),
-                                Text(
-                                  "sleepy panda and aiding us in continue making more of what you love",
-                                  style: TextStyle(fontStyle: FontStyle.italic),
-                                ),
-                                Text(
-                                  "any help given goes a long way",
-                                  style: TextStyle(fontStyle: FontStyle.italic),
-                                ),
-                                SizedBox(height: 40),
-                                TopNav("Share with others"),
-                                SizedBox(height: 10),
-                                TopNav("Follow our Socials"),
-                                SizedBox(height: 10),
-                                TopNav("Share with other"),
-                                SizedBox(height: 10),
-                                TopNav("Donate"),
-                                SizedBox(height: 2),
-                              ],
-                            ),
                           ),
                         ),
-                      ),
-                    },
-                    child: TopNav("Support us", isSelected: chosen == 6),
+                      },
+                      child: TopNav("Support us", isSelected: chosen == 6),
+                    ),
                   )
                 : SizedBox(),
           ],
