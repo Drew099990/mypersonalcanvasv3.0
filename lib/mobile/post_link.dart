@@ -29,9 +29,15 @@ Future<void> openMobilePostLink(
 
   try {
     final didOpen = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!didOpen && messenger.mounted) {
+    if (messenger.mounted) {
       messenger.showSnackBar(
-        SnackBar(content: Text("Couldn't open the $linkName link.")),
+        SnackBar(
+          content: Text(
+            didOpen
+                ? "Opening $linkName link."
+                : "Couldn't open the $linkName link.",
+          ),
+        ),
       );
     }
   } on PlatformException {

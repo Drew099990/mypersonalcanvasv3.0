@@ -13,7 +13,7 @@ class Game extends StatelessWidget {
       introText: "our thrilling web and downloadable games Below ^0^",
       postType: "Games",
       actionLabel: "Download",
-      onActionUrl: (context, url) =>
+      onActionUrl: (context, url, _) =>
           openMobilePostLink(context, url, linkName: "Download"),
       onWatchDemoUrl: (context, url) =>
           openMobilePostLink(context, url, linkName: "Demo"),

@@ -23,7 +23,12 @@ class MobilePostPage extends StatelessWidget {
   final String actionLabel;
   final void Function(BuildContext context, String postTitle)? onAction;
   final VoidCallback? onWatchDemo;
-  final Future<void> Function(BuildContext context, String? url)? onActionUrl;
+  final Future<void> Function(
+    BuildContext context,
+    String? downloadUrl,
+    String? websiteUrl,
+  )?
+  onActionUrl;
   final Future<void> Function(BuildContext context, String? url)?
   onWatchDemoUrl;
 
@@ -99,7 +104,12 @@ class _FirebasePostCards extends StatefulWidget {
   final String actionLabel;
   final void Function(BuildContext context, String postTitle)? onAction;
   final VoidCallback? onWatchDemo;
-  final Future<void> Function(BuildContext context, String? url)? onActionUrl;
+  final Future<void> Function(
+    BuildContext context,
+    String? downloadUrl,
+    String? websiteUrl,
+  )?
+  onActionUrl;
   final Future<void> Function(BuildContext context, String? url)?
   onWatchDemoUrl;
 
@@ -131,7 +141,11 @@ class _FirebasePostCardsState extends State<_FirebasePostCards> {
           );
         }
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return const Center(
+            child: CircularProgressIndicator(
+              color: Color.fromARGB(159, 27, 67, 87),
+            ),
+          );
         }
 
         final root = snapshot.data!.snapshot;
@@ -175,7 +189,7 @@ class _FirebasePostCardsState extends State<_FirebasePostCards> {
                 description: description,
                 actionLabel: widget.actionLabel,
                 onAction: widget.onActionUrl != null
-                    ? () => widget.onActionUrl!(context, downloadUrl)
+                    ? () => widget.onActionUrl!(context, downloadUrl, demoUrl)
                     : widget.onAction == null
                     ? null
                     : () => widget.onAction!(context, title),
@@ -248,7 +262,7 @@ class _MobilePostCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFF263B2D),
+                          color: Colors.black54,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
@@ -263,7 +277,7 @@ class _MobilePostCard extends StatelessWidget {
                           height: 1.4,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      Expanded(child: const SizedBox(height: 12)),
                       Row(
                         spacing: 15,
                         children: [

@@ -13,7 +13,7 @@ class App extends StatelessWidget {
       introText: "download up to as many Apps as you need Below :)",
       postType: "Apps",
       actionLabel: "download",
-      onActionUrl: (context, url) =>
+      onActionUrl: (context, url, _) =>
           openMobilePostLink(context, url, linkName: "Download"),
       onWatchDemoUrl: (context, url) =>
           openMobilePostLink(context, url, linkName: "Demo"),

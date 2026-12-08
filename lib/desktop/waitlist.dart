@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:firebase_database/firebase_database.dart";
 
+import "firebase_post_grid.dart";
 import "hover_effect.dart";
 
 class Dwaitlist extends StatelessWidget {
@@ -14,178 +15,144 @@ class Dwaitlist extends StatelessWidget {
           const Text(
             "--- Share your thoughts on currently available apps for Beta testing in development, lets build together ^_~ ---",
           ),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final crossAxisCount = constraints.maxWidth >= 1100
-                  ? 4
-                  : constraints.maxWidth >= 800
-                  ? 3
-                  : constraints.maxWidth >= 520
-                  ? 2
-                  : 1;
-
-              return GridView.builder(
-                padding: const EdgeInsets.all(20),
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 0.72,
-                  mainAxisSpacing: 12,
-                ),
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  return LayoutBuilder(
-                    builder: (context, cardConstraints) {
-                      final parentHeight = cardConstraints.maxHeight;
-
-                      return Container(
-                        margin: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: AlignmentGeometry.topCenter,
-                            colors: [
-                              const Color.fromARGB(255, 78, 131, 110),
-                              Color.fromARGB(146, 57, 122, 97),
-                            ],
-                          ),
-                          border: Border.all(width: 3, color: Colors.black26),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Column(
-                          children: [
-                            // Image takes half the height
-                            Container(
-                              width: double.infinity,
-                              height: parentHeight * 0.42,
-                              decoration: BoxDecoration(
-                                border: Border.symmetric(
-                                  horizontal: BorderSide(width: 2),
-                                ),
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(12),
-                                ),
-                                image: const DecorationImage(
-                                  image: AssetImage("lib/assets/logo.jpg"),
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  10,
-                                  8,
-                                  10,
-                                  8,
-                                ),
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      width: double.infinity,
-                                      padding: const EdgeInsets.all(4),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: const Text(
-                                        "Studipal",
-                                        textAlign: TextAlign.center,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w900,
-                                          fontSize: 20,
-                                          color: Color.fromARGB(157, 0, 0, 0),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Expanded(
-                                      child: Container(
-                                        width: double.infinity,
-                                        padding: const EdgeInsets.all(10),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white24,
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                        ),
-                                        child: const Text(
-                                          "i was a random taste word",
-                                          maxLines: 3,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontStyle: FontStyle.italic,
-                                            fontWeight: FontWeight.w300,
-                                            fontSize: 14,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    SizedBox(
-                                      width: double.infinity,
-                                      child: DesktopHoverEffect(
-                                        child: InkWell(
-                                          onTap: () {
-                                            showDialog(
-                                              context: context,
-                                              builder: (context) {
-                                                return const _BetaSignupDialog(
-                                                  appName: "Studipal",
-                                                );
-                                              },
-                                            );
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                              vertical: 10,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: Colors.white54,
-                                              border: Border.all(
-                                                color: Colors.black54,
-                                                width: 3,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                            ),
-                                            child: Text(
-                                              "become a Beta Tester?",
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                color: const Color.fromARGB(
-                                                  197,
-                                                  0,
-                                                  0,
-                                                  0,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  );
-                },
-              );
-            },
+          FirebasePostGrid(
+            postType: "Waitlist",
+            emptyMessage: "No waitlist available.",
+            itemBuilder: (context, post) => _WaitlistPostCard(post: post),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _WaitlistPostCard extends StatelessWidget {
+  const _WaitlistPostCard({required this.post});
+
+  final FirebasePost post;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          margin: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              colors: [
+                Color.fromARGB(255, 78, 131, 110),
+                Color.fromARGB(146, 57, 122, 97),
+              ],
+            ),
+            border: Border.all(width: 3, color: Colors.black26),
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: Column(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(12),
+                ),
+                child: Container(
+                  width: double.infinity,
+                  height: constraints.maxHeight * 0.42,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage("lib/assets/logo.jpg"),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          post.title,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w900,
+                            fontSize: 20,
+                            color: Color.fromARGB(157, 0, 0, 0),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.white24,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            post.description,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontStyle: FontStyle.italic,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: DesktopHoverEffect(
+                          child: InkWell(
+                            onTap: () => showDialog<void>(
+                              context: context,
+                              builder: (context) =>
+                                  _BetaSignupDialog(appName: post.title),
+                            ),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white54,
+                                border: Border.all(
+                                  color: Colors.black54,
+                                  width: 3,
+                                ),
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              child: const Text(
+                                "become a Beta Tester?",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Color.fromARGB(197, 0, 0, 0),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -312,7 +279,10 @@ class _BetaSignupDialogState extends State<_BetaSignupDialog> {
                 ? const SizedBox(
                     width: 16,
                     height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Color.fromARGB(160, 65, 111, 138),
+                    ),
                   )
                 : const Text("Submit"),
           ),

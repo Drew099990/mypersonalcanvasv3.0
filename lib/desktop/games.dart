@@ -2,13 +2,10 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:url_launcher/url_launcher.dart";
 
-import "hover_effect.dart";
+import "firebase_post_grid.dart";
 
 class Dgame extends StatelessWidget {
   const Dgame({super.key});
-
-  static const String _androidDownloadUrl = "";
-  static const String _webVersionUrl = "";
 
   Future<void> _openConfiguredUrl(
     BuildContext context,
@@ -47,281 +44,216 @@ class Dgame extends StatelessWidget {
     }
   }
 
+  void _showDownloadDialog(BuildContext context, FirebasePost post) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text(
+          "Proceed to Download",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color.fromARGB(143, 8, 48, 116),
+          ),
+        ),
+        content: Container(
+          width: 200,
+          child: Text(
+            "Download is only available for the Android version of ${post.title}. use Web version instead?",
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text(
+              "Cancel",
+              style: TextStyle(color: Color.fromARGB(143, 8, 48, 116)),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              _openConfiguredUrl(
+                context,
+                post.downloadLink,
+                notConfiguredMessage:
+                    "The download link hasn't been added yet.",
+                openFailedMessage: "Could not open the download link.",
+              );
+            },
+            child: const Text(
+              "Download",
+              style: TextStyle(color: Color.fromARGB(143, 8, 48, 116)),
+            ),
+          ),
+          FilledButton(
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(
+                const Color.fromARGB(143, 8, 48, 116),
+              ),
+            ),
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              _openConfiguredUrl(
+                context,
+                post.websiteLink,
+                notConfiguredMessage: "The website link hasn't been added yet.",
+                openFailedMessage: "Could not open the website link.",
+              );
+            },
+            child: const Text("Open website"),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
           const Text(
-            "--- Share your thoughts on currently available apps for Beta testing in development, lets build together ^_~ ---",
+            "--- try out our currently available Games, we hope they help make life easier and more entertaining ^_~ ---",
           ),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final crossAxisCount = constraints.maxWidth >= 1100
-                  ? 4
-                  : constraints.maxWidth >= 800
-                  ? 3
-                  : constraints.maxWidth >= 520
-                  ? 2
-                  : 1;
-
-              return GridView.builder(
-                padding: const EdgeInsets.all(20),
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 0.72,
-                  mainAxisSpacing: 12,
-                ),
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  return LayoutBuilder(
-                    builder: (context, cardConstraints) {
-                      final parentHeight = cardConstraints.maxHeight;
-
-                      return Container(
-                        margin: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Color.fromARGB(146, 71, 98, 136),
-                              const Color.fromARGB(255, 94, 122, 165),
-                            ],
-                          ),
-                          border: Border.all(width: 3, color: Colors.black26),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Column(
-                          children: [
-                            // Image takes half the height
-                            Container(
-                              width: double.infinity,
-                              height: parentHeight * 0.42,
-                              decoration: BoxDecoration(
-                                border: Border.symmetric(
-                                  horizontal: BorderSide(width: 2),
-                                ),
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(12),
-                                ),
-                                image: const DecorationImage(
-                                  image: AssetImage("lib/assets/logo.jpg"),
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  10,
-                                  8,
-                                  10,
-                                  8,
-                                ),
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      width: double.infinity,
-                                      padding: const EdgeInsets.all(4),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: const Text(
-                                        "Gym Bros",
-                                        textAlign: TextAlign.center,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w900,
-                                          fontSize: 20,
-                                          color: Color.fromARGB(157, 0, 0, 0),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Expanded(
-                                      child: Container(
-                                        width: double.infinity,
-                                        padding: const EdgeInsets.all(10),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white24,
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                        ),
-                                        child: const Text(
-                                          "i was a random taste word",
-                                          maxLines: 3,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontStyle: FontStyle.italic,
-                                            fontWeight: FontWeight.w300,
-                                            fontSize: 14,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: _HoverActionButton(
-                                            label: "watch demo",
-                                            textColor: Colors.black54,
-                                            borderColor: const Color.fromARGB(
-                                              129,
-                                              29,
-                                              71,
-                                              40,
-                                            ),
-                                            onPressed: () =>
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                      const SnackBar(
-                                                        content: Text(
-                                                          "Currently unavailable, please check back later",
-                                                        ),
-                                                      ),
-                                                    ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Expanded(
-                                          child: _HoverActionButton(
-                                            label: "Download",
-                                            textColor: const Color.fromARGB(
-                                              197,
-                                              0,
-                                              0,
-                                              0,
-                                            ),
-                                            borderColor: Colors.black54,
-                                            onPressed: () {
-                                              showDialog(
-                                                context: context,
-                                                builder: (dialogContext) => AlertDialog(
-                                                  title: const Text(
-                                                    "Proceed to Download",
-                                                    style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Color.fromARGB(
-                                                        143,
-                                                        8,
-                                                        48,
-                                                        116,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  content: SizedBox(
-                                                    width: 200,
-                                                    child: const Text(
-                                                      "Huddle is currently available for mobile only but is accessible using web version for Desktop",
-                                                      maxLines: 3,
-                                                    ),
-                                                  ),
-                                                  actions: [
-                                                    DesktopHoverEffect(
-                                                      child: TextButton(
-                                                        onPressed: () =>
-                                                            Navigator.of(
-                                                              dialogContext,
-                                                            ).pop(),
-                                                        child: const Text(
-                                                          "Cancel",
-                                                          style: TextStyle(
-                                                            color:
-                                                                Color.fromARGB(
-                                                                  160,
-                                                                  8,
-                                                                  48,
-                                                                  116,
-                                                                ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    DesktopHoverEffect(
-                                                      child: TextButton(
-                                                        onPressed: () {
-                                                          Navigator.of(
-                                                            dialogContext,
-                                                          ).pop();
-                                                          _openConfiguredUrl(
-                                                            context,
-                                                            _androidDownloadUrl,
-                                                            notConfiguredMessage: "The Android download link hasn't been added yet.",
-                                                            openFailedMessage: "Could not open the Android download link.",
-                                                          );
-                                                        },
-                                                        child: const Text(
-                                                          "Download for Android",
-                                                          style: TextStyle(
-                                                            color:
-                                                                Color.fromARGB(
-                                                                  160,
-                                                                  8,
-                                                                  48,
-                                                                  116,
-                                                                ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    DesktopHoverEffect(
-                                                      child: FilledButton(
-                                                        style: FilledButton.styleFrom(
-                                                          backgroundColor:
-                                                              const Color.fromARGB(
-                                                                147,
-                                                                13,
-                                                                57,
-                                                                133,
-                                                              ),
-                                                        ),
-                                                        onPressed: () {
-                                                          Navigator.of(
-                                                            dialogContext,
-                                                          ).pop();
-                                                          _openConfiguredUrl(
-                                                            context,
-                                                            _webVersionUrl,
-                                                            notConfiguredMessage: "The web version link hasn't been added yet.",
-                                                            openFailedMessage: "Could not open the web version.",
-                                                          );
-                                                        },
-                                                        child: const Text(
-                                                          "Go to web",
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  );
-                },
-              );
-            },
+          FirebasePostGrid(
+            postType: "Games",
+            emptyMessage: "No games available.",
+            itemBuilder: (context, post) => _GamePostCard(
+              post: post,
+              onWatchDemo: () => _openConfiguredUrl(
+                context,
+                post.websiteLink,
+                notConfiguredMessage: "The website link hasn't been added yet.",
+                openFailedMessage: "Could not open the website link.",
+              ),
+              onDownload: () => _showDownloadDialog(context, post),
+            ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _GamePostCard extends StatelessWidget {
+  const _GamePostCard({
+    required this.post,
+    required this.onWatchDemo,
+    required this.onDownload,
+  });
+
+  final FirebasePost post;
+  final VoidCallback onWatchDemo;
+  final VoidCallback onDownload;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          margin: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [
+                Color.fromARGB(146, 71, 98, 136),
+                Color.fromARGB(255, 94, 122, 165),
+              ],
+            ),
+            border: Border.all(width: 3, color: Colors.black26),
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: Column(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(12),
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: constraints.maxHeight * 0.42,
+                  child: FirebasePostImage(data: post.image),
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          post.title,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w900,
+                            fontSize: 20,
+                            color: Color.fromARGB(157, 0, 0, 0),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.white24,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            post.description,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontStyle: FontStyle.italic,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _HoverActionButton(
+                              label: "watch demo",
+                              textColor: Colors.black54,
+                              borderColor: const Color.fromARGB(
+                                129,
+                                29,
+                                71,
+                                40,
+                              ),
+                              onPressed: onWatchDemo,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: _HoverActionButton(
+                              label: "Download",
+                              textColor: const Color.fromARGB(197, 0, 0, 0),
+                              borderColor: Colors.black54,
+                              onPressed: onDownload,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
